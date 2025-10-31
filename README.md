@@ -85,8 +85,8 @@ patient_care_network/
 ### Step 1: Create Database Schema
 Open Neo4j Browser and run scripts in order:
 1. `schema/01_create_schema.cypher`
-2. `schema/02_create_indexes.cypher`
-3. `schema/03_create_constraints.cypher`
+2. `schema/03_create_constraints_FIXED.cypher`
+3. `schema/02_create_indexes_REVISED.cypher`
 
 ### Step 2: Load Sample Data
 Run in Neo4j Browser:
