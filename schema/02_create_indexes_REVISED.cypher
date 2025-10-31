@@ -1,51 +1,50 @@
 // ============================================
-// CREATE INDEXES FOR PERFORMANCE
+// CREATE INDEXES FOR PERFORMANCE (REVISED)
 // ============================================
-// Run this after creating the schema
-// Indexes improve query performance on frequently searched properties
+// Run this AFTER creating constraints
+// Only creates indexes for properties that DON'T have unique constraints
+// (Unique constraints automatically create indexes)
 
-// Patient Indexes
-CREATE INDEX patient_id_index IF NOT EXISTS FOR (p:Patient) ON (p.id);
+// Patient Indexes (skip id and insuranceId - covered by constraints)
 CREATE INDEX patient_name_index IF NOT EXISTS FOR (p:Patient) ON (p.name);
 CREATE INDEX patient_dob_index IF NOT EXISTS FOR (p:Patient) ON (p.dob);
-CREATE INDEX patient_insurance_index IF NOT EXISTS FOR (p:Patient) ON (p.insuranceId);
+CREATE INDEX patient_age_index IF NOT EXISTS FOR (p:Patient) ON (p.age);
+CREATE INDEX patient_gender_index IF NOT EXISTS FOR (p:Patient) ON (p.gender);
+CREATE INDEX patient_bloodtype_index IF NOT EXISTS FOR (p:Patient) ON (p.bloodType);
 
-// Doctor Indexes
-CREATE INDEX doctor_id_index IF NOT EXISTS FOR (d:Doctor) ON (d.id);
+// Doctor Indexes (skip id and licenseNumber - covered by constraints)
 CREATE INDEX doctor_specialty_index IF NOT EXISTS FOR (d:Doctor) ON (d.specialty);
 CREATE INDEX doctor_name_index IF NOT EXISTS FOR (d:Doctor) ON (d.name);
 
-// Hospital Indexes
-CREATE INDEX hospital_id_index IF NOT EXISTS FOR (h:Hospital) ON (h.id);
+// Hospital Indexes (skip id - covered by constraint)
 CREATE INDEX hospital_name_index IF NOT EXISTS FOR (h:Hospital) ON (h.name);
+CREATE INDEX hospital_location_index IF NOT EXISTS FOR (h:Hospital) ON (h.location);
 
-// Department Indexes
-CREATE INDEX department_id_index IF NOT EXISTS FOR (d:Department) ON (d.id);
+// Department Indexes (skip id - covered by constraint)
 CREATE INDEX department_name_index IF NOT EXISTS FOR (d:Department) ON (d.name);
 
-// Disease Indexes
-CREATE INDEX disease_id_index IF NOT EXISTS FOR (d:Disease) ON (d.id);
-CREATE INDEX disease_icd10_index IF NOT EXISTS FOR (d:Disease) ON (d.icd10);
+// Disease Indexes (skip id and icd10 - covered by constraints)
+CREATE INDEX disease_name_index IF NOT EXISTS FOR (d:Disease) ON (d.name);
 CREATE INDEX disease_category_index IF NOT EXISTS FOR (d:Disease) ON (d.category);
+CREATE INDEX disease_chronic_index IF NOT EXISTS FOR (d:Disease) ON (d.chronic);
 
-// Medication Indexes
-CREATE INDEX medication_id_index IF NOT EXISTS FOR (m:Medication) ON (m.id);
+// Medication Indexes (skip id - covered by constraint)
 CREATE INDEX medication_name_index IF NOT EXISTS FOR (m:Medication) ON (m.name);
 CREATE INDEX medication_generic_index IF NOT EXISTS FOR (m:Medication) ON (m.genericName);
+CREATE INDEX medication_type_index IF NOT EXISTS FOR (m:Medication) ON (m.type);
 
-// Appointment Indexes
-CREATE INDEX appointment_id_index IF NOT EXISTS FOR (a:Appointment) ON (a.id);
+// Appointment Indexes (skip id - covered by constraint)
 CREATE INDEX appointment_date_index IF NOT EXISTS FOR (a:Appointment) ON (a.date);
 CREATE INDEX appointment_status_index IF NOT EXISTS FOR (a:Appointment) ON (a.status);
 
-// Lab Test Indexes
-CREATE INDEX labtest_id_index IF NOT EXISTS FOR (l:LabTest) ON (l.id);
+// Lab Test Indexes (skip id - covered by constraint)
 CREATE INDEX labtest_code_index IF NOT EXISTS FOR (l:LabTest) ON (l.code);
 CREATE INDEX labtest_date_index IF NOT EXISTS FOR (l:LabTest) ON (l.date);
+CREATE INDEX labtest_status_index IF NOT EXISTS FOR (l:LabTest) ON (l.status);
 
-// Admission Indexes
-CREATE INDEX admission_id_index IF NOT EXISTS FOR (a:Admission) ON (a.id);
+// Admission Indexes (skip id - covered by constraint)
 CREATE INDEX admission_date_index IF NOT EXISTS FOR (a:Admission) ON (a.admissionDate);
+CREATE INDEX admission_status_index IF NOT EXISTS FOR (a:Admission) ON (a.status);
 
 // Full-text indexes for searching by name/description
 CREATE FULLTEXT INDEX patient_fulltext IF NOT EXISTS 
@@ -60,5 +59,5 @@ FOR (d:Disease) ON EACH [d.name, d.description];
 CREATE FULLTEXT INDEX medication_fulltext IF NOT EXISTS 
 FOR (m:Medication) ON EACH [m.name, m.genericName, m.brandName];
 
-// Verify indexes
+// Verify all indexes
 SHOW INDEXES;

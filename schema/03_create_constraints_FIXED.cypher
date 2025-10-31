@@ -1,10 +1,26 @@
 // ============================================
+// FIX FOR INDEX CONFLICT
+// ============================================
+// Run this FIRST to drop existing indexes that conflict with constraints
+// Then create constraints, then create remaining indexes
+
+// Drop indexes that conflict with constraints
+DROP INDEX patient_id_index IF EXISTS;
+DROP INDEX patient_insurance_index IF EXISTS;
+DROP INDEX doctor_id_index IF EXISTS;
+DROP INDEX hospital_id_index IF EXISTS;
+DROP INDEX department_id_index IF EXISTS;
+DROP INDEX disease_id_index IF EXISTS;
+DROP INDEX disease_icd10_index IF EXISTS;
+DROP INDEX medication_id_index IF EXISTS;
+DROP INDEX appointment_id_index IF EXISTS;
+DROP INDEX labtest_id_index IF EXISTS;
+DROP INDEX admission_id_index IF EXISTS;
+
+// ============================================
 // CREATE CONSTRAINTS FOR DATA INTEGRITY
 // ============================================
-// Run this after creating indexes
-// Constraints ensure data uniqueness and integrity
-
-// Unique constraints ensure no duplicate IDs
+// Note: Creating unique constraints automatically creates indexes
 
 // Patient constraints
 CREATE CONSTRAINT patient_id_unique IF NOT EXISTS
@@ -51,21 +67,5 @@ FOR (l:LabTest) REQUIRE l.id IS UNIQUE;
 CREATE CONSTRAINT admission_id_unique IF NOT EXISTS
 FOR (a:Admission) REQUIRE a.id IS UNIQUE;
 
-// Node existence constraints (ensure critical properties exist)
-// Note: These require Neo4j Enterprise Edition
-// Uncomment if you have Enterprise Edition
-
-// CREATE CONSTRAINT patient_name_exists IF NOT EXISTS
-// FOR (p:Patient) REQUIRE p.name IS NOT NULL;
-
-// CREATE CONSTRAINT patient_dob_exists IF NOT EXISTS
-// FOR (p:Patient) REQUIRE p.dob IS NOT NULL;
-
-// CREATE CONSTRAINT doctor_name_exists IF NOT EXISTS
-// FOR (d:Doctor) REQUIRE d.name IS NOT NULL;
-
-// CREATE CONSTRAINT doctor_specialty_exists IF NOT EXISTS
-// FOR (d:Doctor) REQUIRE d.specialty IS NOT NULL;
-
-// Verify constraints
+// Verify constraints were created
 SHOW CONSTRAINTS;
