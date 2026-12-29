@@ -1,0 +1,4 @@
+patient_id,name,age,gender,city
+P1,John Doe,45,Male,New York
+P2,Jane Smith,30,Female,Los Angeles
+P3,Michael Brown,60,Male,Chicago
